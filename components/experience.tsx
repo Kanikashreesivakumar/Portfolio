@@ -7,8 +7,8 @@ import { useRef } from "react"
 const experiences = [
   {
     title:"Website Developer",
-    company: "Ts-Techy",
-    duration: "Aug 2025 to Jan 2026",
+    company: "Ts-Techy Private Limited",
+    duration: "Aug 2025 to Current",
     responsibilities: [
   "Developed and maintained enterprise-level websites with responsive UI and structured layouts.",
   "Built eCommerce features for multiple product categories including farm products, property listings, and mart items.",

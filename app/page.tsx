@@ -62,19 +62,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="w-full"
           >
-            <Certifications />
-          </motion.div>
-        </div>
-
-        <div className="snap-start snap-always min-h-screen flex items-center">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="w-full"
-          >
-            <Skills />
+            <Projects />
           </motion.div>
         </div>
 
@@ -98,7 +86,19 @@ export default function Home() {
             viewport={{ once: true }}
             className="w-full"
           >
-            <Projects />
+            <Skills />
+          </motion.div>
+        </div>
+
+        <div className="snap-start snap-always min-h-screen flex items-center">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="w-full"
+          >
+            <Certifications />
           </motion.div>
         </div>
 

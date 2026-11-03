@@ -7,6 +7,29 @@ import { Button } from "@/components/ui/button"
 
 const projects = [
   {
+    title: "POULTRA 7 - B2B/B2C Poultry Commerce Platform",
+    description:
+      "Developed a full-stack poultry marketplace with multi-role commerce, NECC market-rate automation, order/delivery tracking, referral rewards, analytics, and mobile support.",
+    image: "/poultra.png?height=400&width=600",
+    tech: ["Next.js", "TypeScript", "Node.js", "MongoDB", "REST APIs"],
+    live: "https://poultra7.com/",
+  },
+  {
+    title: "BDEL - Enterprise Multi-Tenant Supply Chain & Field Operations SaaS",
+    description:
+      "Built a full-stack SaaS platform using React, TypeScript, Node.js, MongoDB, and Redis for order management, administrative workflows, offline PWA operations, and real-time delivery geo-tracking with MapLibre.",
+    image: "/bdel.png?height=400&width=600",
+    tech: ["React", "TypeScript", "Node.js", "MongoDB", "Redis", "MapLibre"],
+    live: "https://bdel.tstechy.com/",
+  },
+  {
+    title: "FLOW (CLIQ) - Enterprise Collaboration & Work OS",
+    description:
+      "Developed a multi-tenant collaboration platform using Next.js, TypeScript, MongoDB, and Prisma with real-time messaging, WebRTC meetings, Kanban workflows, knowledge management, automation, RBAC, and whiteboarding.",
+    image: "/flow.png?height=400&width=600",
+    tech: ["Next.js", "TypeScript", "MongoDB", "Prisma", "WebRTC", "WebSockets"],
+  },
+  {
     title: "ASKSCHEMA - Intelligent Benefit Recommendation System",
     description:
       "Built AskScheme, an AI-powered advisory platform using ChromaDB vector storage, LangChain, and RAG to deliver personalized government scheme recommendations.",
@@ -39,14 +62,7 @@ const projects = [
     github: "https://github.com/Kanikashreesivakumar/Recauva",
     live: "https://www.recauva.com/",
   },
-  {
-    title: "AUTTONOTECH - Corporate website",
-    description: "Developed a corporate website for Auttonotech Solutions with a focus on user experience and modern design.",
-    image: "/auttono.png?height=400&width=600",
-    tech: ["Supabase", "TailwindCSS", "Next.js","Vercel"],
-    github: "https://github.com/Kanikashreesivakumar/auttonotech",
-    live: "https://auttonotech-rose.vercel.app/",
-  },
+  
   {
     title: "HOPIN - AI Driven Real time campus event ride sharing",
     description: "AI-based ride matching system with seat booking, cost splitting and real time location tracking for campus events",
@@ -87,7 +103,7 @@ interface Project {
   description: string;
   image?: string;
   tech: string[];
-  github: string;
+  github?: string;
   live?: string;
 }
 
@@ -157,36 +173,40 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             ))}
           </div>
 
-          <div className="flex gap-4">
-            <Button
-              variant="outline"
-              size="sm"
-              className="group relative overflow-hidden border-white/30 text-white hover:border-white/80 transition-colors"
-              asChild
-            >
-              <a href={project.github} target="_blank" rel="noopener noreferrer">
-                <span className="absolute inset-0 w-0 bg-white/10 group-hover:w-full transition-all duration-300"></span>
-                <span className="relative z-10 flex items-center">
-                  GitHub
-                  <Github className="ml-2 h-4 w-4 group-hover:rotate-12 transition-transform" />
-                </span>
-              </a>
-            </Button>
+          <div className="flex flex-wrap gap-4">
+            {project.github && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="group relative overflow-hidden border-white/30 text-white hover:border-white/80 transition-colors"
+                asChild
+              >
+                <a href={project.github} target="_blank" rel="noopener noreferrer">
+                  <span className="absolute inset-0 w-0 bg-white/10 group-hover:w-full transition-all duration-300"></span>
+                  <span className="relative z-10 flex items-center">
+                    GitHub
+                    <Github className="ml-2 h-4 w-4 group-hover:rotate-12 transition-transform" />
+                  </span>
+                </a>
+              </Button>
+            )}
 
-            <Button
-              variant="outline"
-              size="sm"
-              className="group relative overflow-hidden border-white/30 text-white hover:border-white/80 transition-colors"
-              asChild
-            >
-              <a href={project.live} target="_blank" rel="noopener noreferrer">
-                <span className="absolute inset-0 w-0 bg-white/10 group-hover:w-full transition-all duration-300"></span>
-                <span className="relative z-10 flex items-center">
-                  Live Demo
-                  <ExternalLink className="ml-2 h-4 w-4 group-hover:translate-x-1 group-hover:translate-y-[-1px] transition-transform" />
-                </span>
-              </a>
-            </Button>
+            {project.live && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="group relative overflow-hidden border-white/30 text-white hover:border-white/80 transition-colors"
+                asChild
+              >
+                <a href={project.live} target="_blank" rel="noopener noreferrer">
+                  <span className="absolute inset-0 w-0 bg-white/10 group-hover:w-full transition-all duration-300"></span>
+                  <span className="relative z-10 flex items-center">
+                    Live Demo
+                    <ExternalLink className="ml-2 h-4 w-4 group-hover:translate-x-1 group-hover:translate-y-[-1px] transition-transform" />
+                  </span>
+                </a>
+              </Button>
+            )}
           </div>
         </div>
 

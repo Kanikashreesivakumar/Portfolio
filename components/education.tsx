@@ -5,15 +5,15 @@ import { useRef } from "react"
 
 const educationData = [
   {
-    degree: "Hons B.Tech (Artificial Intelligence and Data Science)",
+    degree: "B.Tech.Honors (Artificial Intelligence and Data Science)",
     institution: "Excel engineering college || Affiliated to Anna University",
-    date: "2022-2026",
+    batch: "2022-2026",
     description: " Currently pursuing an honors degree with a CGPA of 86%, specializing in Machine Learning, Data Analytics, and AI-driven technologies — maintaining a clean academic record with no arrears",
   },
   {
     degree: "Higher Secondary Education (HSC)",
   institution: "Reliance Matric Higher Secondary School, Namakkal",
-  date: "2020–2022",
+  batch: "2020–2022",
   description: "Graduated with 86% marks, with a focus on Computer Science and Biology",
   },
 ]
@@ -102,7 +102,7 @@ function EducationCard({ item, index }: { item: typeof educationData[number]; in
         </h3>
 
         <h4 className="text-lg font-semibold mb-2 text-gray-300">{item.institution}</h4>
-        <p className="text-sm text-white mb-4">{item.date}</p>
+        <p className="text-sm text-white mb-4">{item.batch}</p>
         <p className="text-gray-400 mt-auto">{item.description}</p>
       </div>
     </motion.div>
