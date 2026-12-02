@@ -76,19 +76,24 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-6xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white font-heading glow-text"
-        >
-          Projects
-        </motion.h2>
+    <section id="projects" className="flex items-center justify-center px-6 md:px-14 py-20 bg-[#F7F7F7] text-[#111111]">
+      <div className="max-w-6xl mx-auto w-full">
+        <div className="relative mb-14">
+          <span className="block text-6xl sm:text-8xl md:text-9xl font-bold font-heading text-black/[0.04] select-none leading-none tracking-tight">
+            PORTFOLIO
+          </span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true }}
+            className="text-3xl sm:text-5xl font-bold font-heading text-[#111111] -mt-8 sm:-mt-12 relative z-10"
+          >
+            /SELECTED WORK
+          </motion.h2>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <ProjectCard key={index} project={project} index={index} />
           ))}
@@ -134,58 +139,59 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       viewport={{ once: true }}
+      whileHover={{ y: -6 }}
       className="h-full"
     >
       <div
         ref={cardRef}
-        className="h-full rounded-xl bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-xl border border-white/20 overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl before:absolute before:inset-0 before:bg-gradient-to-br before:from-gray-800/10 before:to-gray-900/10 before:rounded-xl before:z-[-1]"
+        className="h-full rounded-2xl bg-white border border-black/10 overflow-hidden transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.09)] flex flex-col"
         onMouseMove={handleMouseMove}
         onMouseLeave={resetRotation}
       >
-        <div className="relative h-48 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/80 z-10"></div>
+        <div className="relative h-56 overflow-hidden bg-[#EFEFEF]">
           <img
             src={project.image || "/placeholder.svg"}
             alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
           />
         </div>
 
-        <div className="p-6">
-          <h3 className="text-xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white">
-            {project.title}
-          </h3>
+        <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 className="text-xl font-bold mb-2 text-[#111111]">
+              {project.title}
+            </h3>
 
-          <p className="text-gray-300 mb-4">{project.description}</p>
+            <p className="text-sm text-[#555555] mb-5 leading-relaxed">{project.description}</p>
 
-          <div className="flex flex-wrap gap-2 mb-6">
-            {project.tech.map((tech, i) => (
-              <span
-                key={i}
-                className="px-3 py-1 text-xs rounded-full bg-gray-800/60 border border-white/20 text-gray-300"
-              >
-                {tech}
-              </span>
-            ))}
+            <div className="flex flex-wrap gap-2 mb-6">
+              {project.tech.map((tech, i) => (
+                <span
+                  key={i}
+                  className="px-3 py-1 text-xs rounded-full bg-[#F2F2F2] border border-black/5 text-[#333333] font-medium"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3 pt-2">
             {project.github && (
               <Button
                 variant="outline"
                 size="sm"
-                className="group relative overflow-hidden border-white/30 text-white hover:border-white/80 transition-colors"
+                className="rounded-full border-black/15 text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
                 asChild
               >
                 <a href={project.github} target="_blank" rel="noopener noreferrer">
-                  <span className="absolute inset-0 w-0 bg-white/10 group-hover:w-full transition-all duration-300"></span>
-                  <span className="relative z-10 flex items-center">
+                  <span className="flex items-center">
                     GitHub
-                    <Github className="ml-2 h-4 w-4 group-hover:rotate-12 transition-transform" />
+                    <Github className="ml-2 h-4 w-4" />
                   </span>
                 </a>
               </Button>
@@ -193,28 +199,20 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
             {project.live && (
               <Button
-                variant="outline"
                 size="sm"
-                className="group relative overflow-hidden border-white/30 text-white hover:border-white/80 transition-colors"
+                className="rounded-full bg-[#111111] text-white hover:bg-[#2a2a2a] transition-colors"
                 asChild
               >
                 <a href={project.live} target="_blank" rel="noopener noreferrer">
-                  <span className="absolute inset-0 w-0 bg-white/10 group-hover:w-full transition-all duration-300"></span>
-                  <span className="relative z-10 flex items-center">
+                  <span className="flex items-center">
                     Live Demo
-                    <ExternalLink className="ml-2 h-4 w-4 group-hover:translate-x-1 group-hover:translate-y-[-1px] transition-transform" />
+                    <ExternalLink className="ml-2 h-4 w-4" />
                   </span>
                 </a>
               </Button>
             )}
           </div>
         </div>
-
-        {/* Glowing corners */}
-        <div className="absolute top-0 left-0 w-3 h-3 bg-white rounded-tl-xl blur-sm"></div>
-        <div className="absolute top-0 right-0 w-3 h-3 bg-white rounded-tr-xl blur-sm"></div>
-        <div className="absolute bottom-0 left-0 w-3 h-3 bg-white rounded-bl-xl blur-sm"></div>
-        <div className="absolute bottom-0 right-0 w-3 h-3 bg-white rounded-br-xl blur-sm"></div>
       </div>
     </motion.div>
   )

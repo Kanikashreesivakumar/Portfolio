@@ -2,30 +2,23 @@
 
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { Github } from "lucide-react"
+import { ArrowUpRight, Github } from "lucide-react"
 
 export default function Hero() {
   const [text, setText] = useState("")
   const [showCursor, setShowCursor] = useState(true)
-  
-  const fullText = `I craft smart solutions where design meets data, low-code meets logic, and AI sparks innovation.\n
-DEVELOPER || DATA ANALYST || AI TECHNOLOGIST || UI&UX DESIGNER`
- 
-  
+
+  const fullText = `I craft smart solutions where design meets data, low-code meets logic, and AI sparks innovation.\nDEVELOPER || DATA ANALYST || AI TECHNOLOGIST || UI&UX DESIGNER`
+
   useEffect(() => {
     let currentIndex = 0
-    let interval: NodeJS.Timeout
-
-    if (currentIndex < fullText.length) {
-      interval = setInterval(() => {
-        setText(fullText.substring(0, currentIndex + 1))
-        currentIndex++
-
-        if (currentIndex >= fullText.length) {
-          clearInterval(interval)
-        }
-      }, 50)
-    }
+    const interval = setInterval(() => {
+      setText(fullText.substring(0, currentIndex + 1))
+      currentIndex++
+      if (currentIndex >= fullText.length) {
+        clearInterval(interval)
+      }
+    }, 35)
 
     const cursorInterval = setInterval(() => {
       setShowCursor((prev) => !prev)
@@ -38,113 +31,170 @@ DEVELOPER || DATA ANALYST || AI TECHNOLOGIST || UI&UX DESIGNER`
   }, [])
 
   return (
-    <section className="relative h-screen flex flex-col items-center justify-center px-4">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.5 }}
-        className="text-center z-10 max-w-4xl flex flex-col items-center gap-6"
+    <section className="relative min-h-screen flex flex-col justify-between px-6 md:px-14 pt-8 pb-0 bg-[#F7F7F7] text-[#111111] overflow-hidden">
+      {/* Top Navigation Bar */}
+      <motion.header
+        initial={{ opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-7xl mx-auto flex items-center justify-between gap-4"
       >
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-lg sm:text-xl md:text-2xl mb-4 text-gray-300 font-light tracking-wide"
-        >
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white font-bold text-3xl sm:text-4xl md:text-5xl">
-            Welcome guys!
-          </span>
-        </motion.h2>
-
-        <div className="overflow-hidden">
-          <motion.h1
-            className="text-4xl sm:text-5xl md:text-8xl font-bold tracking-tight font-heading"
-            initial={{ y: 100 }}
-            animate={{ y: 0 }}
-            transition={{
-              duration: 0.8,
-              delay: 0.5,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            <span className="relative inline-block">
-              <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white glow-text">
-                K4ni'z
-              </span>
-              <span className="absolute inset-0 z-0 blur-md bg-gradient-to-r from-gray-300/30 to-white/30 opacity-20 transform translate-y-1"></span>
-              <span className="absolute inset-0 z-0 blur-sm bg-gradient-to-r from-gray-300/20 to-white/20 opacity-30 transform -translate-y-1"></span>
-            </span>
-          </motion.h1>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-sm text-xs font-medium text-[#111111]">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span>Available for New Project</span>
         </div>
 
-        <motion.h3
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="text-base sm:text-lg md:text-3xl font-bold mb-2 text-gray-300"
-        >
-          Here Kanikashree Sivakumar
-        </motion.h3>
-
-        <div className="min-h-[8rem] sm:min-h-[6rem]">
-          <p className="text-base sm:text-lg md:text-xl text-gray-300 font-bold whitespace-pre-line leading-relaxed">
-            {text}
-            <span className={`inline-block w-2 h-5 ml-1 bg-white ${showCursor ? "opacity-100" : "opacity-0"}`}></span>
-          </p>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-          className="mt-2 sm:mt-4 md:mt-8 w-full flex justify-center"
-        >
-          <a
-            href="https://github.com/Kanikashreesivakumar"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-black border border-white/30 hover:border-white/80 transition-all group relative overflow-hidden w-full max-w-[240px] sm:w-auto"
-          >
-            <span className="absolute inset-0 w-0 bg-white/10 group-hover:w-full transition-all duration-300"></span>
-            <Github className="mr-2 h-5 w-5 text-white" />
-            <span className="relative z-10 text-white">GitHub</span>
+        <nav className="hidden md:flex items-center gap-8 text-sm text-[#555555] font-medium">
+          <a href="#projects" className="hover:text-[#111111] transition-colors">
+            Work
           </a>
-        </motion.div>
-      </motion.div>
+          <a href="#experience" className="hover:text-[#111111] transition-colors">
+            Experience
+          </a>
+          <a href="#skills" className="hover:text-[#111111] transition-colors">
+            Skills
+          </a>
+          <a href="#contact" className="hover:text-[#111111] transition-colors">
+            Contact
+          </a>
+        </nav>
 
-     
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(5)].map((_, i) => (
+        <a
+          href="#contact"
+          className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium hover:bg-[#2a2a2a] transition-all group"
+        >
+          <span>Let&apos;s Talk</span>
+          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        </a>
+      </motion.header>
+
+      {/* Center Display Hero */}
+      <div className="w-full max-w-7xl mx-auto mt-auto pt-8">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="text-xs uppercase tracking-[0.25em] text-[#666666] mb-4 font-medium"
+        >
+          Welcome guys! — K4ni&apos;z
+        </motion.div>
+
+        <div className="overflow-hidden mb-3">
+          <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold tracking-tight font-heading leading-[0.95] uppercase flex flex-wrap">
+            <span className="text-outline inline-flex sm:mr-5">
+              {"KANIKASHREE".split("").map((char, i) => (
+                <motion.span
+                  key={`first-${i}`}
+                  initial={{ y: 60, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.15 + i * 0.03, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -6, transition: { duration: 0.15 } }}
+                  className="inline-block cursor-default hover:text-[#111111] transition-colors"
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </span>
+            <span className="text-[#111111] inline-flex">
+              {"SIVAKUMAR".split("").map((char, i) => (
+                <motion.span
+                  key={`last-${i}`}
+                  initial={{ y: 60, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.45 + i * 0.03, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -6, transition: { duration: 0.15 } }}
+                  className="inline-block cursor-default"
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </span>
+          </h1>
+        </div>
+
+        {/* Bottom Split Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end pt-3 border-t border-black/10">
           <motion.div
-            key={i}
-            className="absolute h-px w-full bg-gradient-to-r from-transparent via-white/30 to-transparent"
-            style={{ top: `${10 + i * 20}%` }}
-            initial={{ x: "-100%" }}
-            animate={{ x: "100%" }}
-            transition={{
-              duration: 15,
-              repeat: Number.POSITIVE_INFINITY,
-              delay: i * 2,
-              ease: "linear",
-            }}
-          />
-        ))}
-        {[...Array(5)].map((_, i) => (
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.45 }}
+            className="md:col-span-6 space-y-5 pb-24 self-start pt-2"
+          >
+            <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">
+              Here Kanikashree Sivakumar
+            </h3>
+
+            <div className="min-h-[4.5rem]">
+              <p className="text-sm sm:text-base text-[#444444] whitespace-pre-line leading-relaxed max-w-2xl">
+                {text}
+                <span
+                  className={`inline-block w-1.5 h-4 ml-1 bg-[#111111] align-middle ${showCursor ? "opacity-100" : "opacity-0"
+                    }`}
+                />
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="https://github.com/Kanikashreesivakumar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#111111] text-white text-sm font-medium hover:bg-[#2a2a2a] transition-all group"
+              >
+                <Github className="w-4 h-4" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-black/15 text-[#111111] text-sm font-medium hover:border-black/40 transition-all group"
+              >
+                <span>Selected Work</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            </div>
+          </motion.div>
+
           <motion.div
-            key={i}
-            className="absolute h-px w-full bg-gradient-to-r from-transparent via-white/30 to-transparent"
-            style={{ top: `${20 + i * 20}%` }}
-            initial={{ x: "100%" }}
-            animate={{ x: "-100%" }}
-            transition={{
-              duration: 15,
-              repeat: Number.POSITIVE_INFINITY,
-              delay: i * 2,
-              ease: "linear",
-            }}
-          />
-        ))}
+            initial={{ opacity: 0, y: 30, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-4 flex justify-center items-end self-end"
+          >
+            <img
+              src="/photo.png"
+              alt="Kanikashree Sivakumar"
+              className="w-96 sm:w-[440px] md:w-[500px] lg:w-[560px] h-auto object-contain select-none pointer-events-none block scale-125 origin-bottom"
+            />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.6 }}
+            className="md:col-span-2 flex md:flex-col items-start md:items-end gap-3 text-sm text-[#555555] pt-10 pb-20 self-start"
+          >
+            <a
+              href="https://github.com/Kanikashreesivakumar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded-lg bg-white border border-black/10 hover:border-black/30 text-[#111111] transition-all"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/kanikashree-sivakumar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded-lg bg-white border border-black/10 hover:border-black/30 text-[#111111] transition-all"
+            >
+              LinkedIn ↗
+            </a>
+          </motion.div>
+        </div>
       </div>
+
+      <div className="h-4" />
     </section>
   )
 }
