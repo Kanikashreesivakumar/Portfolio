@@ -60,17 +60,22 @@ export default function Certifications() {
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null)
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-6xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white font-heading"
-        >
-          Certifications
-        </motion.h2>
+    <section className="flex items-center justify-center px-6 md:px-14 py-20 bg-[#1A1A1A] text-white">
+      <div className="max-w-6xl mx-auto w-full">
+        <div className="relative mb-14">
+          <span className="block text-6xl sm:text-8xl md:text-9xl font-bold font-heading text-white/[0.04] select-none leading-none tracking-tight">
+            CERTIFICATES
+          </span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true }}
+            className="text-3xl sm:text-5xl font-bold font-heading text-white -mt-8 sm:-mt-12 relative z-10"
+          >
+            /Certifications
+          </motion.h2>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {certifications.map((cert, index) => (
@@ -128,30 +133,31 @@ function CertificationCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
+      transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       viewport={{ once: true }}
-      className="relative cursor-pointer perspective"
+      whileHover={{ y: -8, scale: 1.02 }}
+      className="relative cursor-pointer perspective group h-full"
       onClick={onClick}
     >
-      <div className="absolute -inset-0.5 bg-white rounded-xl blur-sm opacity-10"></div>
+      <div className="absolute -inset-0.5 bg-gradient-to-br from-white/25 to-white/5 rounded-2xl blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       <div
         ref={cardRef}
-        className="relative bg-black rounded-xl p-6 flex flex-col items-center transform-style-3d"
+        className="relative bg-white border border-black/10 rounded-2xl p-6 flex flex-col items-center justify-between shadow-lg transition-all duration-300 h-full"
         onMouseMove={handleMouseMove}
         onMouseLeave={resetRotation}
       >
-        <div className="w-16 h-16 rounded-full bg-gradient-to-r from-gray-700 to-white/30 flex items-center justify-center mb-6">
-          <Award className="h-8 w-8 text-white" />
+        <div className="w-14 h-14 rounded-full bg-[#F2F2F2] border border-black/10 group-hover:bg-[#111111] flex items-center justify-center mb-5 transition-colors duration-300">
+          <Award className="h-7 w-7 text-[#111111] group-hover:text-white group-hover:scale-110 transition-all duration-300" />
         </div>
 
-        <h3 className="text-xl font-bold mb-2 text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white">
+        <h3 className="text-lg font-bold mb-2 text-center text-[#111111]">
           {certification.title}
         </h3>
 
-        <p className="text-gray-300 text-center mb-1">{certification.issuer}</p>
-        <p className="text-white text-sm">{certification.date}</p>
+        <p className="text-sm text-[#555555] text-center mb-1">{certification.issuer}</p>
+        <p className="text-xs font-medium text-[#777777]">{certification.date}</p>
 
         <div className="mt-4 text-sm text-gray-400">Click to view</div>
 

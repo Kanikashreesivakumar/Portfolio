@@ -1,8 +1,8 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Code, Palette, Globe, Layers } from "lucide-react"
-import { useRef } from "react"
+import { useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { ArrowUpRight, Code, Palette, Globe, Layers, X } from "lucide-react"
 
 const services = [
   {
@@ -11,7 +11,7 @@ const services = [
     icon: Code,
   },
   {
-    title: " AI & Machine Learning",
+    title: "AI & Machine Learning",
     description: "Building intelligent applications using AI and machine learning algorithms",
     icon: Layers,
   },
@@ -25,7 +25,6 @@ const services = [
     description: "Designing intuitive and visually appealing user interfaces",
     icon: Palette,
   },
- 
   {
     title: "Full-Stack Solutions",
     description: "End-to-end development from frontend to backend",
@@ -34,96 +33,84 @@ const services = [
 ]
 
 export default function Services() {
-  return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-6xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white font-heading"
-        >
-          Services
-        </motion.h2>
+  const [activeIndex, setActiveIndex] = useState<number | null>(0)
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-          {services.map((service, index) => (
-            <ServiceCard key={index} service={service} index={index} />
-          ))}
+  return (
+    <section className="flex items-center justify-center px-6 md:px-14 py-20 bg-[#F7F7F7] text-[#111111]">
+      <div className="max-w-5xl mx-auto w-full">
+        <div className="relative mb-14">
+          <span className="block text-6xl sm:text-8xl md:text-9xl font-bold font-heading text-black/[0.04] select-none leading-none tracking-tight">
+            SERVICE
+          </span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true }}
+            className="text-3xl sm:text-5xl font-bold font-heading text-[#111111] -mt-8 sm:-mt-12 relative z-10"
+          >
+            /SERVICE
+          </motion.h2>
+        </div>
+
+        <div className="divide-y divide-black/10 border-t border-b border-black/10">
+          {services.map((service, index) => {
+            const isOpen = activeIndex === index
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
+                viewport={{ once: true }}
+                className="py-2"
+              >
+                <AnimatePresence mode="wait">
+                  {isOpen ? (
+                    <motion.div
+                      key="open"
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                      onClick={() => setActiveIndex(null)}
+                      className="bg-[#1A1A1A] text-white rounded-2xl p-6 sm:p-8 cursor-pointer flex items-start justify-between gap-6 my-2 shadow-lg"
+                    >
+                      <div className="space-y-2 max-w-xl">
+                        <h3 className="text-xl sm:text-2xl font-bold font-heading uppercase tracking-wide">
+                          {service.title}
+                        </h3>
+                        <p className="text-sm sm:text-base text-white/70 leading-relaxed">
+                          {service.description}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        aria-label="Close service details"
+                        className="p-2 rounded-full hover:bg-white/10 transition-colors shrink-0"
+                      >
+                        <X className="w-5 h-5 text-white/80" />
+                      </button>
+                    </motion.div>
+                  ) : (
+                    <motion.button
+                      key="closed"
+                      type="button"
+                      onClick={() => setActiveIndex(index)}
+                      className="w-full py-6 px-2 flex items-center justify-between text-left group hover:px-4 transition-all"
+                    >
+                      <span className="text-xl sm:text-3xl font-bold font-heading uppercase tracking-wide text-[#111111] group-hover:text-black/70 transition-colors">
+                        {service.title}
+                      </span>
+                      <ArrowUpRight className="w-6 h-6 text-[#111111] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    </motion.button>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>
-  )
-}
-
-interface Service {
-  title: string
-  description: string
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
-}
-
-function ServiceCard({ service, index }: { service: Service; index: number }) {
-  const cardRef = useRef<HTMLDivElement | null>(null)
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return
-
-    const card = cardRef.current
-    const rect = card.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-
-    const centerX = rect.width / 2
-    const centerY = rect.height / 2
-
-    const rotateX = (y - centerY) / 20
-    const rotateY = (centerX - x) / 20
-
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`
-  }
-
-  const resetRotation = () => {
-    if (!cardRef.current) return
-    cardRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)"
-  }
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      viewport={{ once: true }}
-      whileHover={{
-        y: -10,
-        scale: 1.03,
-      }}
-      className="relative h-full perspective"
-    >
-      <div className="absolute -inset-0.5 bg-white rounded-xl blur-sm opacity-20"></div>
-      <div
-        ref={cardRef}
-        className="relative h-full bg-black rounded-xl p-6 flex flex-col items-center text-center transform-style-3d"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={resetRotation}
-      >
-        <div className="w-16 h-16 rounded-full bg-gradient-to-r from-gray-700 to-white/30 flex items-center justify-center mb-6 relative">
-          <service.icon className="h-8 w-8 text-white" />
-          <div className="absolute inset-0 rounded-full bg-white/20 blur-md animate-pulse-slow"></div>
-        </div>
-
-        <h3 className="text-xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white">
-          {service.title}
-        </h3>
-
-        <p className="text-gray-400">{service.description}</p>
-
-        {/* Glowing corners */}
-        <div className="absolute top-0 left-0 w-3 h-3 bg-white rounded-tl-xl blur-sm"></div>
-        <div className="absolute top-0 right-0 w-3 h-3 bg-white rounded-tr-xl blur-sm"></div>
-        <div className="absolute bottom-0 left-0 w-3 h-3 bg-white rounded-bl-xl blur-sm"></div>
-        <div className="absolute bottom-0 right-0 w-3 h-3 bg-white rounded-br-xl blur-sm"></div>
-      </div>
-    </motion.div>
   )
 }

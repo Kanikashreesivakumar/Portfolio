@@ -55,17 +55,26 @@ export default function Contact() {
   }
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20">
+    <section id="contact" className="flex items-center justify-center px-6 md:px-14 py-20 bg-[#F7F7F7] text-[#111111]">
       <div className="max-w-6xl mx-auto w-full">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-6xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white font-heading"
-        >
-          Contact Me
-        </motion.h2>
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/10 shadow-sm text-xs font-medium text-[#111111] mb-4">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Available for New Project</span>
+          </div>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true }}
+            className="text-4xl sm:text-6xl font-bold font-heading text-[#111111] uppercase tracking-tight"
+          >
+            HAVE A PROJECT IN MIND?
+          </motion.h2>
+          <p className="text-sm sm:text-base text-[#555555] mt-3 max-w-xl mx-auto">
+            Together, we can create something clear and impactful. Let&apos;s collaborate to bring your ideas to life.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <motion.div
@@ -76,14 +85,14 @@ export default function Contact() {
             className="relative"
           >
             <div className="absolute -inset-0.5 bg-white rounded-xl blur-sm opacity-20"></div>
-            <div className="relative bg-black rounded-xl p-8">
-              <h3 className="text-2xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white">
+            <div className="relative bg-white border border-black/10 rounded-2xl p-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+              <h3 className="text-2xl font-bold mb-6 text-[#111111]">
                 Get In Touch
               </h3>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-gray-300 mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-[#333333] mb-2">
                     Name
                   </label>
                   <div className="relative">
@@ -95,16 +104,13 @@ export default function Contact() {
                       onFocus={() => setFocusedInput("name")}
                       onBlur={() => setFocusedInput(null)}
                       required
-                      className="w-full bg-black border-white/50 focus:border-white text-white shadow-md focus:shadow-[0_0_10px_rgba(255,255,255,0.5)] transition-shadow"
+                      className="w-full bg-[#F7F7F7] border-black/15 focus:border-[#111111] text-[#111111] transition-colors"
                     />
-                    <div
-                      className={`absolute inset-0 -z-10 bg-white/20 blur-sm opacity-0 transition-opacity ${focusedInput === "name" ? "opacity-100" : ""}`}
-                    ></div>
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-gray-300 mb-2">
+                  <label htmlFor="email" className="block text-sm font-medium text-[#333333] mb-2">
                     Email
                   </label>
                   <div className="relative">
@@ -117,7 +123,7 @@ export default function Contact() {
                       onFocus={() => setFocusedInput("email")}
                       onBlur={() => setFocusedInput(null)}
                       required
-                      className="w-full bg-black border-white/50 focus:border-white text-white shadow-md focus:shadow-[0_0_10px_rgba(255,255,255,0.5)] transition-shadow"
+                      className="w-full bg-[#F7F7F7] border-black/15 focus:border-[#111111] text-[#111111] shadow-md focus:shadow-[0_0_10px_rgba(255,255,255,0.5)] transition-shadow"
                     />
                     <div
                       className={`absolute inset-0 -z-10 bg-white/20 blur-sm opacity-0 transition-opacity ${focusedInput === "email" ? "opacity-100" : ""}`}
@@ -126,7 +132,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-gray-300 mb-2">
+                  <label htmlFor="message" className="block text-sm font-medium text-[#333333] mb-2">
                     Message
                   </label>
                   <div className="relative">
@@ -139,7 +145,7 @@ export default function Contact() {
                       onBlur={() => setFocusedInput(null)}
                       required
                       rows={5}
-                      className="w-full bg-black border-white/50 focus:border-white text-white shadow-md focus:shadow-[0_0_10px_rgba(255,255,255,0.5)] transition-shadow"
+                      className="w-full bg-[#F7F7F7] border-black/15 focus:border-[#111111] text-[#111111] shadow-md focus:shadow-[0_0_10px_rgba(255,255,255,0.5)] transition-shadow"
                     />
                     <div
                       className={`absolute inset-0 -z-10 bg-white/20 blur-sm opacity-0 transition-opacity ${focusedInput === "message" ? "opacity-100" : ""}`}
@@ -172,20 +178,20 @@ export default function Contact() {
             className="relative"
           >
             <div className="absolute -inset-0.5 bg-white rounded-xl blur-sm opacity-20"></div>
-            <div className="relative bg-black rounded-xl p-8 h-full flex flex-col justify-between">
+            <div className="relative bg-white border border-black/10 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-8 h-full flex flex-col justify-between">
               <div>
-                <h3 className="text-2xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white">
+                <h3 className="text-2xl font-bold mb-6 text-[#111111]">
                   Connect With Me
                 </h3>
 
-                <p className="text-gray-300 mb-8 leading-relaxed">
+                <p className="text-[#555555] mb-8 leading-relaxed">
                   Feel free to reach out for collaborations, opportunities, or just to say hello! I'm always open to
                   discussing new projects, creative ideas, or opportunities to be part of your vision.
                 </p>
 
                 <div className="flex items-center mb-4">
                   <Mail className="h-5 w-5 text-white mr-4" />
-                  <span className="text-gray-300">kanikashreesivakumar16@gmail.com</span>
+                  <span className="text-[#555555]">kanikashreesivakumar16@gmail.com</span>
                 </div>
 
                 <div className="mt-8">
@@ -203,7 +209,7 @@ export default function Contact() {
               </div>
 
               <div className="mt-12">
-                <h4 className="text-lg font-semibold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white">
+                <h4 className="text-lg font-semibold mb-4 text-[#111111]">
                   Find Me On
                 </h4>
 
@@ -214,9 +220,9 @@ export default function Contact() {
                       y: -5,
                       boxShadow: "0 0 15px rgba(255, 255, 255, 0.5)",
                     }}
-                    className="w-12 h-12 rounded-full bg-black flex items-center justify-center border border-white/50 shadow-md transition-shadow relative"
+                    className="w-12 h-12 rounded-full bg-[#F7F7F7] flex items-center justify-center border border-black/15 text-[#111111] hover:bg-[#111111] hover:text-white transition-colors shadow-md transition-shadow relative"
                   >
-                    <Github className="h-5 w-5 text-white relative z-10" />
+                    <Github className="h-5 w-5 text-current relative z-10" />
                     <div className="absolute inset-0 rounded-full bg-white/20 blur-md opacity-0 hover:opacity-100 transition-opacity"></div>
                   </motion.a>
 
@@ -226,9 +232,9 @@ export default function Contact() {
                       y: -5,
                       boxShadow: "0 0 15px rgba(255, 255, 255, 0.5)",
                     }}
-                    className="w-12 h-12 rounded-full bg-black flex items-center justify-center border border-white/50 shadow-md transition-shadow relative"
+                    className="w-12 h-12 rounded-full bg-[#F7F7F7] flex items-center justify-center border border-black/15 text-[#111111] hover:bg-[#111111] hover:text-white transition-colors shadow-md transition-shadow relative"
                   >
-                    <Linkedin className="h-5 w-5 text-white relative z-10" />
+                    <Linkedin className="h-5 w-5 text-current relative z-10" />
                     <div className="absolute inset-0 rounded-full bg-white/20 blur-md opacity-0 hover:opacity-100 transition-opacity"></div>
                   </motion.a>
 
@@ -240,9 +246,9 @@ export default function Contact() {
                       y: -5,
                       boxShadow: "0 0 15px rgba(255, 255, 255, 0.5)",
                     }}
-                    className="w-12 h-12 rounded-full bg-black flex items-center justify-center border border-white/50 shadow-md transition-shadow relative"
+                    className="w-12 h-12 rounded-full bg-[#F7F7F7] flex items-center justify-center border border-black/15 text-[#111111] hover:bg-[#111111] hover:text-white transition-colors shadow-md transition-shadow relative"
                   >
-                    <Mail className="h-5 w-5 text-white relative z-10" />
+                    <Mail className="h-5 w-5 text-current relative z-10" />
                     <div className="absolute inset-0 rounded-full bg-white/20 blur-md opacity-0 hover:opacity-100 transition-opacity"></div>
                   </motion.a>
                   <motion.a
@@ -253,9 +259,9 @@ export default function Contact() {
               y: -5,
               boxShadow: "0 0 15px rgba(255, 255, 255, 0.5)",
             }}
-            className="w-12 h-12 rounded-full bg-black flex items-center justify-center border border-white/50 shadow-md transition-shadow relative"
+            className="w-12 h-12 rounded-full bg-[#F7F7F7] flex items-center justify-center border border-black/15 text-[#111111] hover:bg-[#111111] hover:text-white transition-colors shadow-md transition-shadow relative"
           >
-            <PhoneCall className="h-4 w-4 text-white relative z-10" />
+            <PhoneCall className="h-4 w-4 text-current relative z-10" />
             <div className="absolute inset-0 rounded-full bg-white/20 blur-md opacity-0 hover:opacity-100 transition-opacity"></div>
           </motion.a>
                 </div>
@@ -290,12 +296,12 @@ function ResumeModal({ onClose }: { onClose: () => void }) {
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.9, y: 20 }}
         transition={{ type: "spring", damping: 25 }}
-        className="relative max-w-4xl w-full h-[80vh] bg-black rounded-xl overflow-hidden"
+        className="relative max-w-4xl w-full h-[80vh] bg-white border border-black/10 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="absolute -inset-0.5 bg-white rounded-xl blur-sm opacity-20"></div>
         <div className="relative h-full p-1">
-          <div className="bg-black rounded-xl h-full overflow-hidden">
+          <div className="bg-white border border-black/10 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] h-full overflow-hidden">
             <iframe
               src="/kani%20resume.pdf#toolbar=0&navpanes=0&scrollbar=0"
               className="w-full h-full"

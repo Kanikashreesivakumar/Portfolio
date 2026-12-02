@@ -2,133 +2,71 @@
 
 import { motion } from "framer-motion"
 import { Github, Linkedin, Mail, Heart, PhoneCallIcon } from "lucide-react"
-import { useRef } from "react"
 
 export default function Footer() {
   return (
-    <footer className="py-8 px-4 border-t border-white/20 relative overflow-hidden">
-      {/* Particle effect */}
-      <ParticleEffect />
-
-      <div className="max-w-6xl mx-auto flex flex-col items-center relative z-10">
+    <footer className="py-12 px-6 border-t border-black/10 bg-[#F7F7F7] text-[#111111]">
+      <div className="max-w-6xl mx-auto flex flex-col items-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="flex items-center mb-4"
+          className="flex items-center mb-5 text-sm text-[#555555]"
         >
-          <span className="text-gray-300">Built with</span>
-          <Heart className="h-4 w-4 text-white mx-2 animate-pulse" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white">by K4ni'z</span>
+          <span>Built with</span>
+          <Heart className="h-4 w-4 text-[#111111] mx-2 animate-pulse" />
+          <span className="font-semibold text-[#111111]">by K4ni&apos;z</span>
         </motion.div>
 
-        <div className="flex space-x-4 mb-6">
+        <div className="flex space-x-3 mb-6">
           <motion.a
             href="https://github.com/Kanikashreesivakumar"
-            whileHover={{
-              y: -5,
-              boxShadow: "0 0 15px rgba(255, 255, 255, 0.5)",
-            }}
-            className="w-10 h-10 rounded-full bg-black flex items-center justify-center border border-white/50 shadow-md transition-shadow relative"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ y: -3 }}
+            className="w-10 h-10 rounded-full bg-white border border-black/15 flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
           >
-            <Github className="h-4 w-4 text-white relative z-10" />
-            <div className="absolute inset-0 rounded-full bg-white/20 blur-md opacity-0 hover:opacity-100 transition-opacity"></div>
+            <Github className="h-4 w-4" />
           </motion.a>
 
           <motion.a
             href="https://www.linkedin.com/in/kanikashree-sivakumar/"
-            whileHover={{
-              y: -5,
-              boxShadow: "0 0 15px rgba(255, 255, 255, 0.5)",
-            }}
-            className="w-10 h-10 rounded-full bg-black flex items-center justify-center border border-white/50 shadow-md transition-shadow relative"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ y: -3 }}
+            className="w-10 h-10 rounded-full bg-white border border-black/15 flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
           >
-            <Linkedin className="h-4 w-4 text-white relative z-10" />
-            <div className="absolute inset-0 rounded-full bg-white/20 blur-md opacity-0 hover:opacity-100 transition-opacity"></div>
+            <Linkedin className="h-4 w-4" />
           </motion.a>
 
           <motion.a
             href="mailto:kanikashreesivakumar16@gmail.com"
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{
-              y: -5,
-              boxShadow: "0 0 15px rgba(255, 255, 255, 0.5)",
-            }}
-            className="w-10 h-10 rounded-full bg-black flex items-center justify-center border border-white/50 shadow-md transition-shadow relative"
+            whileHover={{ y: -3 }}
+            className="w-10 h-10 rounded-full bg-white border border-black/15 flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
           >
-            <Mail className="h-4 w-4 text-white relative z-10" />
-            <div className="absolute inset-0 rounded-full bg-white/20 blur-md opacity-0 hover:opacity-100 transition-opacity"></div>
+            <Mail className="h-4 w-4" />
           </motion.a>
+
           <motion.a
             href="tel:+917418761589"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{
-              y: -5,
-              boxShadow: "0 0 15px rgba(255, 255, 255, 0.5)",
-            }}
-            className="w-10 h-10 rounded-full bg-black flex items-center justify-center border border-white/50 shadow-md transition-shadow relative"
+            whileHover={{ y: -3 }}
+            className="w-10 h-10 rounded-full bg-white border border-black/15 flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
           >
-            <PhoneCallIcon className="h-4 w-4 text-white relative z-10" />
-            <div className="absolute inset-0 rounded-full bg-white blur-md opacity-0 hover:opacity-100 transition-opacity"></div>
+            <PhoneCallIcon className="h-4 w-4" />
           </motion.a>
         </div>
 
-        <p className="text-white text-sm text-center">
+        <p className="text-xs text-[#777777] mb-3">
           © {new Date().getFullYear()} Kanikashree Sivakumar. All rights reserved.
         </p>
 
-        <div className="mt-4 relative">
-          <div className="absolute -inset-0.5 bg-white/30 rounded-full blur-sm opacity-20"></div>
-          <p className="relative bg-black px-4 py-2 rounded-full text-white text-sm italic">
-            "Turning imagination into immersive digital experiences"
-          </p>
-        </div>
+        <p className="text-xs font-medium text-[#111111] bg-white border border-black/10 px-4 py-1.5 rounded-full">
+          &quot;Turning imagination into immersive digital experiences&quot;
+        </p>
       </div>
     </footer>
-  )
-}
-
-function ParticleEffect() {
-  const particlesRef = useRef([])
-
-  // Generate random particles
-  const particles = Array.from({ length: 20 }).map((_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: Math.random() * 3 + 1,
-    color: "bg-white",
-    duration: Math.random() * 20 + 10,
-    delay: Math.random() * 5,
-  }))
-
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {particles.map((particle) => (
-        <motion.div
-          key={particle.id}
-          className={`absolute rounded-full ${particle.color} opacity-30 blur-sm`}
-          style={{
-            left: `${particle.x}%`,
-            top: `${particle.y}%`,
-            width: `${particle.size}px`,
-            height: `${particle.size}px`,
-          }}
-          animate={{
-            y: [0, -30, 0],
-            opacity: [0.3, 0.8, 0.3],
-          }}
-          transition={{
-            duration: particle.duration,
-            repeat: Number.POSITIVE_INFINITY,
-            delay: particle.delay,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-    </div>
   )
 }

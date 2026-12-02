@@ -20,17 +20,16 @@ export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="relative min-h-screen bg-black text-white overflow-hidden">
+    <div className="relative min-h-screen bg-[#F7F7F7] text-[#111111] overflow-x-hidden">
       <CustomCursor />
-      <Background />
 
-      <div ref={scrollRef} className="relative z-10 snap-y snap-mandatory h-screen overflow-y-auto scroll-smooth">
+      <div ref={scrollRef} className="relative z-10 h-screen overflow-y-auto scroll-smooth">
         <div className="snap-start snap-always h-screen">
           <Hero />
           <ScrollIndicator />
         </div>
 
-        <div className="snap-start snap-always min-h-screen flex items-center">
+        <div className="w-full">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -42,7 +41,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="snap-start snap-always min-h-screen flex items-center">
+        <div className="w-full">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -54,7 +53,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="snap-start snap-always min-h-screen flex items-center">
+        <div className="w-full">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -66,7 +65,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="snap-start snap-always min-h-screen flex items-center">
+        <div className="w-full">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -78,7 +77,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="snap-start snap-always min-h-screen flex items-center">
+        <div className="w-full">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -90,7 +89,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="snap-start snap-always min-h-screen flex items-center">
+        <div className="w-full">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -102,7 +101,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="snap-start snap-always min-h-screen flex items-center">
+        <div className="w-full">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -114,7 +113,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="snap-start snap-always min-h-screen flex items-center">
+        <div className="w-full">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -126,7 +125,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="snap-start snap-always min-h-[50vh]">
+        <div className="w-full">
           <Footer />
         </div>
       </div>

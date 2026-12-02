@@ -115,7 +115,7 @@ export default function Skills() {
   const [current, setCurrent] = useState(0)
   const controls = useAnimation()
   const intervalRef = useRef<NodeJS.Timeout | null>(null)
-  const cardsPerView = 2
+  const cardsPerView = 3
   const totalPages = Math.ceil(skills.length / cardsPerView)
   const currentPage = Math.floor(current / cardsPerView)
 
@@ -123,41 +123,72 @@ export default function Skills() {
     controls.start("visible")
     intervalRef.current = setInterval(() => {
       setCurrent((prev) => (prev + cardsPerView) % skills.length)
-    }, 2500)
+    }, 3000)
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current)
     }
   }, [controls])
 
-  // Get the two skills to show
+  // Get the three skills to show
   const visibleSkills = [
     skills[current],
     skills[(current + 1) % skills.length],
+    skills[(current + 2) % skills.length],
   ]
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
-      <AnimatedBackground />
-      <div className="max-w-3xl mx-auto relative z-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-4xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white font-heading glow-text"
-        >
-          Skills
-        </motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <section id="skills" className="flex items-center justify-center px-6 md:px-14 py-20 relative overflow-hidden bg-[#F7F7F7] text-[#111111]">
+      <div className="max-w-6xl mx-auto w-full relative z-10">
+        <div className="relative mb-14">
+          <span className="block text-6xl sm:text-8xl md:text-9xl font-bold font-heading text-black/[0.04] select-none leading-none tracking-tight">
+            SKILLS
+          </span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true }}
+            className="text-3xl sm:text-5xl font-bold font-heading text-[#111111] -mt-8 sm:-mt-12 relative z-10"
+          >
+            /SKILLS
+          </motion.h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {visibleSkills.map((skill, idx) => (
-            <SkillItem key={current + idx} skill={skill} index={current + idx} controls={controls} />
+            <motion.div
+              key={`${current}-${idx}`}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              whileHover={{ y: -5 }}
+              className="bg-white border border-black/10 rounded-2xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-[#F2F2F2] border border-black/5 flex items-center justify-center">
+                    <skill.icon className="h-5 w-5 text-[#111111]" />
+                  </div>
+                  <span className="text-sm font-bold text-[#111111]">{skill.level}%</span>
+                </div>
+                <h3 className="text-lg font-bold text-[#111111] mb-2">{skill.name}</h3>
+                <p className="text-sm text-[#555555] leading-relaxed mb-5">{skill.description}</p>
+              </div>
+              <div className="w-full h-2 bg-black/10 rounded-full overflow-hidden">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${skill.level}%` }}
+                  transition={{ duration: 0.8, ease: "easeOut" }}
+                  className="h-full bg-[#111111] rounded-full"
+                />
+              </div>
+            </motion.div>
           ))}
         </div>
-        <div className="flex justify-center mt-6 space-x-2">
+        <div className="flex justify-center mt-8 space-x-2">
           {Array.from({ length: totalPages }).map((_, idx) => (
             <button
               key={idx}
-              className={`w-3 h-3 rounded-full ${idx === currentPage ? "bg-white" : "bg-gray-500"}`}
+              className={`w-2.5 h-2.5 rounded-full transition-colors ${idx === currentPage ? "bg-[#111111]" : "bg-black/20"}`}
               onClick={() => setCurrent(idx * cardsPerView)}
               aria-label={`Go to skill page ${idx + 1}`}
             />
@@ -316,10 +347,10 @@ function SkillItem({ skill, index, controls }: { skill: Skill; index: number; co
           </motion.div>
 
           <div>
-            <h3 className="text-xl font-bold mb-1 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white">
+            <h3 className="text-xl font-bold mb-1 text-[#111111]">
               {skill.name}
             </h3>
-            <p className="text-sm text-gray-400">{skill.description}</p>
+            <p className="text-sm text-[#555555]">{skill.description}</p>
           </div>
         </div>
 
@@ -338,7 +369,7 @@ function SkillItem({ skill, index, controls }: { skill: Skill; index: number; co
 function BarSkill({ skill, controls }: { skill: Skill; controls: any }) {
   return (
     <div>
-      <div className="h-3 w-full bg-gray-800 rounded-full overflow-hidden relative">
+      <div className="h-3 w-full bg-black/10 rounded-full overflow-hidden relative">
         <motion.div
           initial={{ width: 0 }}
           animate={controls}
@@ -383,7 +414,7 @@ function CircleSkill({ skill, controls }: { skill: Skill; controls: any }) {
     <div className="flex items-center justify-center">
       <div className="relative w-32 h-32">
         <svg className="w-full h-full" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#1f2937" strokeWidth="8" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#e5e5e5" strokeWidth="8" />
           <motion.circle
             cx="50"
             cy="50"
@@ -405,8 +436,8 @@ function CircleSkill({ skill, controls }: { skill: Skill; controls: any }) {
           />
           <defs>
             <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="100%" stopColor="#e5e5e5" />
+              <stop offset="0%" stopColor="#111111" />
+              <stop offset="100%" stopColor="#555555" />
             </linearGradient>
           </defs>
         </svg>
@@ -427,7 +458,7 @@ function CircleSkill({ skill, controls }: { skill: Skill; controls: any }) {
         ></motion.div>
 
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-2xl font-bold text-white">{skill.level}%</span>
+          <span className="text-2xl font-bold text-[#111111]">{skill.level}%</span>
         </div>
 
         {/* Pulsing glow */}
@@ -440,7 +471,7 @@ function CircleSkill({ skill, controls }: { skill: Skill; controls: any }) {
 function HexagonSkill({ skill, controls }: { skill: Skill; controls: any }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="relative w-full h-4 bg-gray-800 rounded-full overflow-hidden mb-2">
+      <div className="relative w-full h-4 bg-black/10 rounded-full overflow-hidden mb-2">
         <motion.div
           initial={{ width: 0 }}
           animate={controls}
@@ -450,7 +481,7 @@ function HexagonSkill({ skill, controls }: { skill: Skill; controls: any }) {
               transition: { duration: 1.5, ease: "easeOut" },
             },
           }}
-          className="h-full bg-gradient-to-r from-gray-300 to-white relative"
+          className="h-full bg-[#111111] relative"
         >
           <div className="absolute inset-0 bg-white/20 w-full h-full animate-pulse-slow"></div>
         </motion.div>

@@ -1,110 +1,65 @@
 "use client"
 
-import { motion, useScroll, useTransform } from "framer-motion"
-import { useRef } from "react"
+import { motion } from "framer-motion"
 
 const educationData = [
   {
     degree: "B.Tech.Honors (Artificial Intelligence and Data Science)",
     institution: "Excel engineering college || Affiliated to Anna University",
     batch: "2022-2026",
-    description: " Currently pursuing an honors degree with a CGPA of 86%, specializing in Machine Learning, Data Analytics, and AI-driven technologies — maintaining a clean academic record with no arrears",
+    description:
+      " Currently pursuing an honors degree with a CGPA of 86%, specializing in Machine Learning, Data Analytics, and AI-driven technologies — maintaining a clean academic record with no arrears",
   },
   {
     degree: "Higher Secondary Education (HSC)",
-  institution: "Reliance Matric Higher Secondary School, Namakkal",
-  batch: "2020–2022",
-  description: "Graduated with 86% marks, with a focus on Computer Science and Biology",
+    institution: "Reliance Matric Higher Secondary School, Namakkal",
+    batch: "2020–2022",
+    description: "Graduated with 86% marks, with a focus on Computer Science and Biology",
   },
 ]
 
 export default function Education() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  })
-
-  const y = useTransform(scrollYProgress, [0, 1], [100, -100])
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0])
-
   return (
-    <section ref={sectionRef} className="min-h-screen flex items-center justify-center px-4 py-20">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-6xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white font-heading"
-        >
-          Academic Journey
-        </motion.h2>
+    <section className="flex items-center justify-center px-6 md:px-14 py-10 bg-[#F7F7F7] text-[#111111]">
+      <div className="max-w-5xl mx-auto w-full">
+        <div className="relative mb-10">
+          <span className="block text-6xl sm:text-8xl md:text-9xl font-bold font-heading text-black/[0.04] select-none leading-none tracking-tight">
+            EDUCATION
+          </span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true }}
+            className="text-3xl sm:text-5xl font-bold font-heading text-[#111111] -mt-8 sm:-mt-12 relative z-10"
+          >
+            /Academic Journey
+          </motion.h2>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {educationData.map((item, index) => (
-            <EducationCard key={index} item={item} index={index} />
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true }}
+              whileHover={{ y: -5 }}
+              className="bg-white rounded-2xl p-8 border border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all flex flex-col justify-between"
+            >
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-[#F2F2F2] text-xs font-medium text-[#555555] mb-4">
+                  {item.batch}
+                </span>
+                <h3 className="text-xl font-bold text-[#111111] mb-2">{item.degree}</h3>
+                <p className="text-sm font-medium text-[#555555] mb-4">{item.institution}</p>
+              </div>
+              <p className="text-sm text-[#444444] leading-relaxed">{item.description}</p>
+            </motion.div>
           ))}
         </div>
       </div>
     </section>
-  )
-}
-
-function EducationCard({ item, index }: { item: typeof educationData[number]; index: number }) {
-  const cardRef = useRef<HTMLDivElement>(null)
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return
-
-    const card = cardRef.current
-    const rect = card.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-
-    const centerX = rect.width / 2
-    const centerY = rect.height / 2
-
-    const rotateX = (y - centerY) / 20
-    const rotateY = (centerX - x) / 20
-
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`
-  }
-
-  const resetRotation = () => {
-    if (!cardRef.current) return
-    cardRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)"
-  }
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.2 }}
-      viewport={{ once: true }}
-      className="relative h-full perspective"
-    >
-      <div className="absolute -inset-0.5 bg-white rounded-xl blur-sm opacity-20"></div>
-      <div
-        ref={cardRef}
-        className="relative h-full bg-black rounded-xl p-6 flex flex-col transform-style-3d"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={resetRotation}
-      >
-        {/* Glowing corner accents */}
-        <div className="absolute top-0 left-0 w-3 h-3 bg-white rounded-tl-xl rounded-br-sm blur-sm"></div>
-        <div className="absolute top-0 right-0 w-3 h-3 bg-white rounded-tr-xl rounded-bl-sm blur-sm"></div>
-        <div className="absolute bottom-0 left-0 w-3 h-3 bg-white rounded-bl-xl rounded-tr-sm blur-sm"></div>
-        <div className="absolute bottom-0 right-0 w-3 h-3 bg-white rounded-br-xl rounded-tl-sm blur-sm"></div>
-
-        <h3 className="text-xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-white">
-          {item.degree}
-        </h3>
-
-        <h4 className="text-lg font-semibold mb-2 text-gray-300">{item.institution}</h4>
-        <p className="text-sm text-white mb-4">{item.batch}</p>
-        <p className="text-gray-400 mt-auto">{item.description}</p>
-      </div>
-    </motion.div>
   )
 }
