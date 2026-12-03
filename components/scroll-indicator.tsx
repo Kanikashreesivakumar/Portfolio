@@ -13,9 +13,7 @@ export default function ScrollIndicator() {
 
   return (
     <div 
-      className="absolute bottom-6 left-1/2 -translate-x-1/2 cursor-pointer"
-      onClick={scrollToNext}
-      onMouseEnter={scrollToNext}
+      className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none select-none"
     >
       <motion.div
         animate={{ y: [0, 10, 0] }}
