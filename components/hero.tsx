@@ -121,7 +121,7 @@ export default function Hero() {
             className="md:col-span-6 space-y-5 pb-24 self-start pt-2"
           >
             <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">
-              Here Kanikashree Sivakumar
+              Here Kani
             </h3>
 
             <div className="min-h-[4.5rem]">
