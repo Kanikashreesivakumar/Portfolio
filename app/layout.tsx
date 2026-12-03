@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'K4NIz',
   description: 'Portfolio website showcasing my work and skills',
   icons: {
-    icon: '/logo.jpg', 
+    icon: '/logo.png', 
   },
 }
 
