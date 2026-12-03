@@ -76,7 +76,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="text-xs uppercase tracking-[0.25em] text-[#666666] mb-4 font-medium"
         >
-          Welcome guys! — K4ni&apos;z
+          Welcome guys! 
         </motion.div>
 
         <div className="overflow-hidden mb-3">
@@ -164,7 +164,7 @@ export default function Hero() {
             <img
               src="/photo.png"
               alt="Kanikashree Sivakumar"
-              className="w-96 sm:w-[440px] md:w-[500px] lg:w-[560px] h-auto object-contain select-none pointer-events-none block scale-125 origin-bottom"
+              className="w-full max-w-[320px] sm:max-w-[440px] md:w-[500px] lg:w-[560px] h-auto object-contain select-none pointer-events-none block md:scale-125 origin-bottom"
             />
           </motion.div>
 

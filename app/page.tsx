@@ -14,16 +14,14 @@ import Services from "@/components/services"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
 import ScrollIndicator from "@/components/scroll-indicator"
-import CustomCursor from "@/components/custom-cursor"
 
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null)
 
   return (
     <div className="relative min-h-screen bg-[#F7F7F7] text-[#111111] overflow-x-hidden">
-      <CustomCursor />
 
-      <div ref={scrollRef} className="relative z-10 h-screen overflow-y-auto scroll-smooth">
+      <div ref={scrollRef} className="relative z-10 h-screen overflow-y-auto overflow-x-hidden scroll-smooth">
         <div className="snap-start snap-always h-screen">
           <Hero />
           <ScrollIndicator />
