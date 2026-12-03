@@ -69,7 +69,7 @@ export default function Hero() {
       </motion.header>
 
       {/* Center Display Hero */}
-      <div className="w-full max-w-7xl mx-auto mt-auto md:mt-6 lg:mt-auto pt-8 md:pt-2 lg:pt-8">
+      <div className="w-full max-w-7xl mx-auto mt-20">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
