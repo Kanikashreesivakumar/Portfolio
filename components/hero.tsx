@@ -31,7 +31,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between px-6 md:px-14 pt-8 pb-0 bg-[#F7F7F7] text-[#111111] overflow-hidden">
+    <section className="relative flex flex-col justify-start px-6 md:px-14 pt-8 pb-0 bg-[#F7F7F7] text-[#111111] overflow-hidden">
       {/* Top Navigation Bar */}
       <motion.header
         initial={{ opacity: 0, y: -16 }}
@@ -69,14 +69,14 @@ export default function Hero() {
       </motion.header>
 
       {/* Center Display Hero */}
-      <div className="w-full max-w-7xl mx-auto mt-auto pt-8">
+      <div className="w-full max-w-7xl mx-auto mt-auto md:mt-6 lg:mt-auto pt-8 md:pt-2 lg:pt-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
           className="text-xs uppercase tracking-[0.25em] text-[#666666] mb-4 font-medium"
         >
-          Welcome guys! 
+          Welcome guys!
         </motion.div>
 
         <div className="overflow-hidden mb-3">
@@ -112,13 +112,12 @@ export default function Hero() {
           </h1>
         </div>
 
-        {/* Bottom Split Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end pt-3 border-t border-black/10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.45 }}
-            className="md:col-span-6 space-y-5 pb-24 self-start pt-2"
+            className="md:col-span-6 space-y-5 pb-2 md:pb-24 self-start pt-2"
           >
             <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">
               Here Kani
@@ -178,7 +177,7 @@ export default function Hero() {
               href="https://github.com/Kanikashreesivakumar"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg bg-white border border-black/10 hover:border-black/30 text-[#111111] transition-all"
+              className="px-4 py-2 md:px-2.5 md:py-1.5 md:text-xs md:whitespace-nowrap lg:px-4 lg:py-2 lg:text-sm rounded-lg bg-white border border-black/10 hover:border-black/30 text-[#111111] transition-all"
             >
               GitHub ↗
             </a>
@@ -186,7 +185,7 @@ export default function Hero() {
               href="https://www.linkedin.com/in/kanikashree-sivakumar"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg bg-white border border-black/10 hover:border-black/30 text-[#111111] transition-all"
+              className="px-4 py-2 md:px-2.5 md:py-1.5 md:text-xs md:whitespace-nowrap lg:px-4 lg:py-2 lg:text-sm rounded-lg bg-white border border-black/10 hover:border-black/30 text-[#111111] transition-all"
             >
               LinkedIn ↗
             </a>

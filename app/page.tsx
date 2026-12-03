@@ -22,7 +22,7 @@ export default function Home() {
     <div className="relative min-h-screen bg-[#F7F7F7] text-[#111111] overflow-x-hidden">
 
       <div ref={scrollRef} className="relative z-10 h-screen overflow-y-auto overflow-x-hidden scroll-smooth">
-        <div className="snap-start snap-always h-screen">
+        <div className="relative w-full">
           <Hero />
           <ScrollIndicator />
         </div>
