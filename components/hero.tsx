@@ -76,7 +76,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="text-xs uppercase tracking-[0.25em] text-[#666666] mb-4 font-medium"
         >
-          Welcome guys!
+          Welcome !!
         </motion.div>
 
         <div className="overflow-hidden mb-3">
